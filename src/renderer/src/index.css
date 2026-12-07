@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 220 14% 96%;
+    --foreground: 222 20% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 12%;
+    --primary: 222 20% 12%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 20% 14%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 222 20% 12%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 91%;
+    --input: 220 12% 86%;
+    --ring: 222 20% 20%;
+    --surface: 0 0% 100%;
+    --surface-2: 220 16% 97%;
+    --success: 152 62% 34%;
+    --warning: 32 90% 40%;
+    --tint-rgb: 15 23 42;
+    --scrim-rgb: 15 23 42;
+    --radius: 14px;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --background: 220 12% 7%;
+    --foreground: 210 18% 94%;
+    --card: 220 12% 10%;
+    --card-foreground: 210 18% 94%;
+    --popover: 220 12% 12%;
+    --popover-foreground: 210 18% 94%;
+    --primary: 210 18% 96%;
+    --primary-foreground: 220 12% 8%;
+    --secondary: 220 10% 16%;
+    --secondary-foreground: 210 18% 94%;
+    --muted: 220 10% 16%;
+    --muted-foreground: 218 10% 62%;
+    --accent: 210 18% 96%;
+    --accent-foreground: 220 12% 8%;
+    --destructive: 355 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 20%;
+    --input: 220 10% 24%;
+    --ring: 210 18% 80%;
+    --surface: 220 12% 10%;
+    --surface-2: 220 10% 14%;
+    --success: 152 55% 46%;
+    --warning: 38 92% 58%;
+    --tint-rgb: 255 255 255;
+    --scrim-rgb: 0 0 0;
+  }
+
+  .sidebar-shell {
+    --background: 224 18% 8%;
+    --foreground: 210 18% 95%;
+    --card: 224 15% 11%;
+    --card-foreground: 210 18% 95%;
+    --popover: 224 15% 11%;
+    --popover-foreground: 210 18% 95%;
+    --primary: 210 18% 95%;
+    --primary-foreground: 224 18% 8%;
+    --secondary: 224 13% 14%;
+    --secondary-foreground: 210 18% 95%;
+    --muted: 224 13% 13%;
+    --muted-foreground: 220 9% 58%;
+    --accent: 210 18% 95%;
+    --accent-foreground: 224 18% 8%;
+    --destructive: 0 65% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 12% 18%;
+    --input: 224 12% 22%;
+    --ring: 210 16% 82%;
+    --surface: 224 20% 7%;
+    --surface-2: 224 14% 12%;
+    --success: 152 50% 44%;
+    --warning: 38 75% 54%;
+    --tint-rgb: 255 255 255;
+    --scrim-rgb: 0 0 0;
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--surface));
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .sidebar-shell ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .sidebar-shell ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      'cv02' 1,
+      'cv03' 1,
+      'cv04' 1,
+      'cv11' 1;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.45);
+  }
+}
+
+@layer utilities {
+  .drag {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .app-shell {
+    background-color: hsl(var(--background));
+  }
+
+  .panel {
+    @apply rounded-lg border border-border bg-card;
+  }
+
+  .crm-table {
+    @apply w-full border-collapse text-[13px];
+  }
+
+  .crm-table thead th {
+    @apply h-9 border-b border-border/60 bg-secondary/60 px-4 text-left text-[11px] font-medium text-muted-foreground;
+  }
+
+  .crm-table tbody td {
+    @apply border-b border-border/50 px-4 py-3 align-middle;
+  }
+
+  .crm-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .crm-table tbody tr {
+    @apply transition-colors hover:bg-secondary/30;
+  }
+
+  .crm-table thead th.text-right {
+    text-align: right;
+  }
+
+  .crm-table thead th.text-center {
+    text-align: center;
+  }
+
+  .kbd {
+    @apply rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground;
+  }
+
+  .recharts-cartesian-grid line {
+    stroke: hsl(var(--border) / 0.8);
+  }
+
+  .recharts-cartesian-axis-tick-value {
+    fill: hsl(var(--muted-foreground));
+  }
+
+  .recharts-tooltip-cursor {
+    fill: hsl(var(--foreground) / 0.05);
+    stroke: none;
+  }
+}
+
+@layer components {
+  .markdown-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: hsl(var(--foreground) / 0.92);
+    word-wrap: break-word;
+  }
+
+  .markdown-body > :first-child {
+    margin-top: 0;
+  }
+
+  .markdown-body > * + * {
+    margin-top: 0.9em;
+  }
+
+  .markdown-body h1 {
+    @apply mb-4 mt-8 border-b border-border/70 pb-2 text-2xl font-semibold tracking-tight;
+  }
+
+  .markdown-body h2 {
+    @apply mb-3 mt-7 border-b border-border/50 pb-1.5 text-xl font-semibold tracking-tight;
+  }
+
+  .markdown-body h3 {
+    @apply mb-2 mt-6 text-lg font-semibold;
+  }
+
+  .markdown-body h4 {
+    @apply mb-2 mt-5 text-base font-semibold;
+  }
+
+  .markdown-body h5,
+  .markdown-body h6 {
+    @apply mb-1.5 mt-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+
+  .markdown-body p {
+    @apply my-3 leading-relaxed;
+  }
+
+  .markdown-body strong {
+    @apply font-semibold text-foreground;
+  }
+
+  .markdown-body em {
+    @apply italic;
+  }
+
+  .markdown-body del {
+    @apply text-muted-foreground line-through;
+  }
+
+  .markdown-body a {
+    @apply text-primary underline decoration-primary/40 underline-offset-2 transition-colors hover:decoration-primary;
+  }
+
+  .markdown-body ul {
+    @apply my-3 list-disc pl-6;
+  }
+
+  .markdown-body ol {
+    @apply my-3 list-decimal pl-6;
+  }
+
+  .markdown-body li {
+    @apply my-1 leading-relaxed;
+  }
+
+  .markdown-body li::marker {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .markdown-body ul.contains-task-list {
+    @apply list-none pl-1;
+  }
+
+  .markdown-body li.task-list-item {
+    @apply flex items-start gap-2.5 my-1.5;
+  }
+
+  .markdown-body li.task-list-item > input[type='checkbox'] {
+    @apply mt-[5px] size-3.5 shrink-0 cursor-pointer rounded accent-[hsl(var(--primary))];
+  }
+
+  .markdown-body blockquote {
+    @apply my-4 border-l-[3px] border-primary/60 bg-primary/5 py-2 pl-4 pr-3 text-muted-foreground italic;
+  }
+
+  .markdown-body blockquote > :first-child {
+    margin-top: 0;
+  }
+
+  .markdown-body blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  .markdown-body code {
+    @apply rounded-md border border-border/50 px-1.5 py-0.5 font-mono text-[0.85em] text-primary;
+    background-color: rgb(var(--tint-rgb) / 0.07);
+  }
+
+  .markdown-body pre {
+    @apply my-4 overflow-x-auto rounded-lg border border-border/70 p-4;
+    background-color: rgb(var(--tint-rgb) / 0.05);
+  }
+
+  .markdown-body pre code {
+    @apply border-0 bg-transparent p-0 text-foreground/85;
+  }
+
+  .markdown-body hr {
+    @apply my-6 border-border/70;
+  }
+
+  .markdown-body table {
+    @apply my-4 w-full border-collapse overflow-hidden rounded-lg text-sm;
+  }
+
+  .markdown-body th {
+    @apply border border-border/70 px-3 py-2 text-left font-semibold;
+    background-color: rgb(var(--tint-rgb) / 0.05);
+  }
+
+  .markdown-body td {
+    @apply border border-border/70 px-3 py-2;
+  }
+
+  .markdown-body tr:nth-child(even) td {
+    background-color: rgb(var(--tint-rgb) / 0.02);
+  }
+
+  .markdown-body img {
+    @apply my-4 max-w-full rounded-lg border border-border/70;
+  }
+}
+
+@keyframes graph-halo {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.graph-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: graph-halo 2.4s ease-out infinite;
+}
+
+@keyframes graph-edge-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.graph-edge-active {
+  stroke-dasharray: 4 6;
+  animation: graph-edge-flow 1.4s linear infinite;
+}
